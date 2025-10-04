@@ -29,5 +29,6 @@ const StyledAppLayout = styled.div`
 `;
 
 const Main = styled.div`
+  padding: 2rem;
   background-color: var(--color-grey-50);
 `;
