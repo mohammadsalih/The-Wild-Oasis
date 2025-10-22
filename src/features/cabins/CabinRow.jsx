@@ -1,10 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-
-import { deleteCabin } from "../../services/apiCabins";
 import { formatCurrency } from "../../utils/helpers";
 
 import styled from "styled-components";
 import Spinner from "../../ui/Spinner";
+import useDeleteCabin from "./useDeleteCabin";
 
 const TableRow = styled.div`
   display: grid;
@@ -55,26 +53,9 @@ function CabinRow({ cabin }) {
     discount,
   } = cabin;
 
-  const queryClient = useQueryClient();
+  const { isPending, mutate } = useDeleteCabin();
 
-  const { isLoading, mutate } = useMutation({
-    mutationFn: (id) => deleteCabin(id),
-    onSuccess: () => {
-      // Invalidate and refetch
-      alert("Cabin deleted!");
-      queryClient.invalidateQueries({ queryKey: ["cabins"] });
-    },
-    onError: (error) => {
-      alert(`cabin could not be deleted: ${error.message}`);
-    },
-  });
-
-  if (isLoading)
-    return (
-      <TableRow role="row">
-        <Spinner />
-      </TableRow>
-    );
+  if (isPending) return <Spinner />;
 
   return (
     <TableRow role="row">

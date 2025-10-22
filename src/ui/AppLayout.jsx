@@ -11,7 +11,9 @@ function AppLayout() {
       <Header />
 
       <Main>
-        <Outlet />
+        <Container>
+          <Outlet />
+        </Container>
       </Main>
     </StyledAppLayout>
   );
@@ -26,9 +28,19 @@ const StyledAppLayout = styled.div`
 
   width: 100dvw;
   height: 100dvh;
+
+  overflow-x: hidden;
 `;
 
 const Main = styled.div`
   padding: 2rem;
   background-color: var(--color-grey-50);
+`;
+
+const Container = styled.div`
+  max-width: 120rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
 `;

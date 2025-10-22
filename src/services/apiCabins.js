@@ -22,3 +22,17 @@ export async function deleteCabin(id) {
 
   return null;
 }
+
+export async function createCabin(cabin) {
+  const { data, error } = await supabase
+    .from("cabins")
+    .insert([cabin])
+    .select();
+
+  if (error) {
+    console.error("Error deleting cabin:", error);
+    throw new Error("Error deleting cabin");
+  }
+
+  return data;
+}
